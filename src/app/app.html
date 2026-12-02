@@ -1,0 +1,91 @@
+<main class="page">
+  <section class="form-card">
+    <header class="page-header">
+      <p class="eyebrow">DAY 16 · ANGULAR FORMS & HTTP</p>
+      <h1>Task Submission</h1>
+      <p class="subtitle">
+        Submit a task using a validated reactive form and an HTTP API.
+      </p>
+    </header>
+
+    <form [formGroup]="taskForm" (ngSubmit)="submitForm()" novalidate>
+      <div class="field">
+        <label for="title">Task title</label>
+        <input
+          id="title"
+          type="text"
+          formControlName="title"
+          placeholder="e.g. Build the dashboard"
+          [class.invalid]="title.invalid && title.touched"
+        />
+        @if (title.hasError('required') && title.touched) {
+          <small class="field-error">Task title is required.</small>
+        } @else if (title.hasError('minlength') && title.touched) {
+          <small class="field-error">Enter at least 3 characters.</small>
+        } @else if (title.hasError('maxlength') && title.touched) {
+          <small class="field-error">Use 80 characters or fewer.</small>
+        }
+      </div>
+
+      <div class="field">
+        <label for="email">Email address</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="you@example.com"
+          [class.invalid]="email.invalid && email.touched"
+        />
+        @if (email.hasError('required') && email.touched) {
+          <small class="field-error">Email is required.</small>
+        } @else if (email.hasError('email') && email.touched) {
+          <small class="field-error">Enter a valid email address.</small>
+        }
+      </div>
+
+      <div class="field">
+        <label for="description">Description</label>
+        <textarea
+          id="description"
+          rows="5"
+          formControlName="description"
+          placeholder="Describe the task (at least 10 characters)"
+          [class.invalid]="description.invalid && description.touched"
+        ></textarea>
+        @if (description.hasError('required') && description.touched) {
+          <small class="field-error">Description is required.</small>
+        } @else if (description.hasError('minlength') && description.touched) {
+          <small class="field-error">Enter at least 10 characters.</small>
+        } @else if (description.hasError('maxlength') && description.touched) {
+          <small class="field-error">Use 500 characters or fewer.</small>
+        }
+      </div>
+
+      @if (successMessage) {
+        <div class="message success" role="status">{{ successMessage }}</div>
+      }
+
+      @if (errorMessage) {
+        <div class="message error" role="alert">{{ errorMessage }}</div>
+      }
+
+      <button type="submit" [disabled]="loading">
+        @if (loading) {
+          Submitting…
+        } @else {
+          Submit task
+        }
+      </button>
+
+      <p class="form-note">All fields are required. Your submission uses a demo API.</p>
+    </form>
+
+    @if (submittedTask) {
+      <section class="response-panel" aria-live="polite">
+        <h2>API response received</h2>
+        <p><strong>Response ID:</strong> {{ submittedTask.id }}</p>
+        <p><strong>Title:</strong> {{ submittedTask.title }}</p>
+      </section>
+    }
+  </section>
+</main>
